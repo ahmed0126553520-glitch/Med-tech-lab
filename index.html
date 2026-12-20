@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#090d16">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>ElectroQuiz Pro | مختبر الإلكترونيات الاحترافي</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #090d16;
+      --bg-surface: rgba(17, 24, 39, 0.78);
+      --bg-card: rgba(30, 41, 59, 0.65);
+      --border: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(56, 189, 248, 0.35);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+      --secondary: #818cf8;
+      --accent-grad: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+      --success: #10b981;
+      --success-bg: rgba(16, 185, 129, 0.15);
+      --danger: #f43f5e;
+      --danger-bg: rgba(244, 63, 94, 0.15);
+      --warning: #f59e0b;
+      --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.55);
+      --radius: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.14), transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(129, 140, 248, 0.14), transparent 40%),
+        linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px;
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 720px;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg-surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 12px 18px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .brand img {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      box-shadow: 0 4px 14px rgba(56, 189, 248, 0.25);
+    }
+
+    .brand-text h1 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      background: var(--accent-grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.2;
+    }
+
+    .brand-text span {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      background: rgba(51, 65, 85, 0.55);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: all 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--primary);
+      background: rgba(56, 189, 248, 0.15);
+    }
+
+    /* Main Panel */
+    .panel {
+      background: var(--bg-surface);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-lg);
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hidden { display: none !important; }
+
+    /* Stats Strip */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 12px;
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* Section Header */
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .section-head h2 {
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .mode-pills {
+      display: flex;
+      gap: 6px;
+      background: rgba(15, 23, 42, 0.6);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .pill {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 9px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .pill.active {
+      background: var(--accent-grad);
+      color: #090d16;
+    }
+
+    /* Batch Cards */
+    .batch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 14px;
+    }
+
+    .batch-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .batch-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+      box-shadow: 0 12px 30px rgba(56, 189, 248, 0.12);
+    }
+
+    .batch-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .batch-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      display: grid;
+      place-items: center;
+      font-size: 1.35rem;
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.15);
+      color: var(--muted);
+    }
+
+    .badge.done {
+      background: var(--success-bg);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .batch-card h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .batch-card p {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .batch-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--primary);
+      font-weight: 700;
+      margin-top: 4px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Install Banner */
+    .install-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(129, 140, 248, 0.14));
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+    }
+
+    .install-banner p {
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .btn-sm {
+      background: var(--accent-grad);
+      color: #090d16;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Quiz Screen */
+    .quiz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .timer-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timer-badge.urgent {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: #fda4af;
+      animation: pulse 0.8s infinite alternate;
+    }
+
+    @keyframes pulse {
+      from { opacity: 1; }
+      to { opacity: 0.65; }
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: rgba(51, 65, 85, 0.6);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent-grad);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .question-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .question-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--secondary);
+      background: rgba(129, 140, 248, 0.12);
+      padding: 3px 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .question-text {
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.65;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(30, 41, 59, 0.75);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 16px;
+      color: var(--text);
+      font-size: 0.98rem;
+      font-weight: 600;
+      text-align: right;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .option-letter {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: rgba(56, 189, 248, 0.1);
+      transform: translateX(-3px);
+    }
+
+    .option-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: #a7f3d0;
+    }
+
+    .option-btn.correct .option-letter {
+      background: var(--success);
+      color: #090d16;
+      border-color: var(--success);
+    }
+
+    .option-btn.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: #fecdd3;
+    }
+
+    .option-btn.wrong .option-letter {
+      background: var(--danger);
+      color: #fff;
+      border-color: var(--danger);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .explanation-box {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.75);
+      border-right: 4px solid var(--primary);
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: #e2e8f0;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .explanation-box strong {
+      color: var(--primary);
+    }
+
+    .btn-primary {
+      width: 100%;
+      margin-top: 18px;
+      padding: 14px;
+      border: none;
+      border-radius: 14px;
+      background: var(--accent-grad);
+      color: #090d16;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.15s;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.93;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      width: 100%;
+      margin-top: 10px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: rgba(51, 65, 85, 0.45);
+      color: var(--text);
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Result Screen */
+    .result-hero {
+      text-align: center;
+      padding: 10px 0 18px;
+    }
+
+    .score-ring {
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      margin: 0 auto 16px;
+      display: grid;
+      place-items: center;
+      background: conic-gradient(var(--primary) var(--pct, 0%), rgba(51, 65, 85, 0.4) 0%);
+      position: relative;
+    }
+
+    .score-ring::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border-radius: 50%;
+      background: #0f172a;
+    }
+
+    .score-ring-inner {
+      position: relative;
+      z-index: 1;
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: var(--text);
+    }
+
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 16px;
+      max-height: 280px;
+      overflow-y: auto;
+      padding-left: 4px;
+    }
+
+    .review-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.86rem;
+    }
+
+    .review-item.ok { border-right: 4px solid var(--success); }
+    .review-item.bad { border-right: 4px solid var(--danger); }
+
+    /* History Modal / View */
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .history-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 0.88rem;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--muted);
+      padding: 4px 0 10px;
+    }
+
+    @media (max-width: 520px) {
+      .stats-grid { gap: 8px; }
+      .stat-value { font-size: 1.15rem; }
+      .panel { padding: 18px; }
+      .section-head { flex-direction: column; align-items: flex-start; gap: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Header -->
+    <header class="topbar">
+      <div class="brand" onclick="goHome()">
+        <img src="icon.svg" alt="ElectroQuiz Pro Logo">
+        <div class="brand-text">
+          <h1>ElectroQuiz Pro</h1>
+          <span>منصة اختبار الإلكترونيات الاحترافية</span>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="sound-toggle" title="تشغيل/كتم الصوت" onclick="toggleSound()">🔊</button>
+        <button class="icon-btn" title="سجل النتائج" onclick="showHistory()">📊</button>
+      </div>
+    </header>
+
+    <!-- HOME SCREEN -->
+    <main id="home-screen" class="panel">
+      <div id="install-banner" class="install-banner hidden">
+        <p>📲 ثبّت التطبيق على جهازك للوصول السريع والعمل بدون إنترنت</p>
+        <button class="btn-sm" id="install-btn">تثبيت الآن</button>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-value" id="stat-attempts">0</div>
+          <div class="stat-label">محاولات مكتملة</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="stat-avg">0%</div>
+          <div class="stat-label">متوسط الدقة</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="stat-best">0/0</div>
+          <div class="stat-label">الدفعات المتقنة</div>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h2>اختر الدفعة التدريبية</h2>
+        <div class="mode-pills">
+          <button class="pill active" id="mode-timed" onclick="setMode('timed')">⏱️ بمؤقت</button>
+          <button class="pill" id="mode-practice" onclick="setMode('practice')">📘 تدريب حر</button>
+        </div>
+      </div>
+
+      <div class="batch-grid" id="batch-grid"></div>
+    </main>
+
+    <!-- QUIZ SCREEN -->
+    <main id="quiz-screen" class="panel hidden">
+      <div class="quiz-header">
+        <span id="batch-title-label">الدفعة</span>
+        <span id="timer-badge" class="timer-badge">⏱️ <span id="timer-val">25</span> ث</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+
+      <div class="question-box">
+        <span class="question-tag" id="question-counter">سؤال 1 من 5</span>
+        <div class="question-text" id="question-text"></div>
+      </div>
+
+      <div class="options-list" id="options-container"></div>
+
+      <div id="explanation-box" class="explanation-box hidden"></div>
+
+      <button class="btn-primary hidden" id="next-btn" onclick="nextQuestion()">السؤال التالي ←</button>
+      <button class="btn-secondary" onclick="goHome()">إلغاء والعودة للرئيسية</button>
+    </main>
+
+    <!-- RESULT SCREEN -->
+    <main id="result-screen" class="panel hidden">
+      <div class="result-hero">
+        <div class="score-ring" id="score-ring">
+          <div class="score-ring-inner" id="result-pct">0%</div>
+        </div>
+        <h2 id="result-title">نتيجتك</h2>
+        <p id="result-subtitle" style="color: var(--muted); margin-top: 4px;"></p>
+      </div>
+
+      <div class="stats-grid" style="margin-bottom: 12px;">
+        <div class="stat-card">
+          <div class="stat-value" id="res-correct" style="color: var(--success);">0</div>
+          <div class="stat-label">إجابات صحيحة</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="res-wrong" style="color: var(--danger);">0</div>
+          <div class="stat-label">إجابات خاطئة</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="res-time">0ث</div>
+          <div class="stat-label">الزمن المستغرق</div>
+        </div>
+      </div>
+
+      <h3 style="font-size: 0.95rem; margin-top: 8px;">مراجعة الإجابات</h3>
+      <div class="review-list" id="review-list"></div>
+
+      <button class="btn-primary" onclick="retryBatch()">🔄 إعادة هذه الدفعة</button>
+      <button class="btn-secondary" onclick="goHome()">العودة لجميع الدفعات</button>
+    </main>
+
+    <!-- HISTORY SCREEN -->
+    <main id="history-screen" class="panel hidden">
+      <div class="section-head">
+        <h2>📊 سجل النتائج المحفوظ</h2>
+        <button class="btn-sm" style="background: rgba(244,63,94,0.2); color:#fda4af;" onclick="clearHistory()">مسح السجل</button>
+      </div>
+      <div id="history-list" class="history-list"></div>
+      <button class="btn-secondary" style="margin-top: 16px;" onclick="goHome()">العودة للرئيسية</button>
+    </main>
+
+    <div class="footer-note">يعمل بالكامل دون اتصال بالإنترنت (PWA Offline Ready) • ElectroQuiz Pro v2.0</div>
+  </div>
+
+  <script>
+    const BATCHES = [
+      {
+        id: 'basics',
+        icon: '⚡',
+        title: 'أساسيات الكهرباء والإلكترونيات',
+        desc: 'قانون أوم، وحدات القياس، التوصيل على التوالي والتوازي، والرموز الأساسية.',
+        questions: [
+          {
+            q: 'ما الوحدة الأساسية لقياس شدة التيار الكهربائي في النظام الدولي؟',
+            options: ['الأمبير (Ampere)', 'الفولت (Volt)', 'الأوم (Ohm)', 'الواط (Watt)'],
+            answer: 0,
+            exp: 'شدة التيار الكهربائي تُقاس بالأمبير (A)، بينما الفولت للجهد والأوم للمقاومة والواط للقدرة.'
+          },
+          {
+            q: 'أي عنصر إلكتروني يسمح بمرور التيار الكهربائي في اتجاه واحد فقط؟',
+            options: ['المقاومة', 'الدايود (Diode)', 'المكثف', 'الملف'],
+            answer: 1,
+            exp: 'الدايود يعمل كصمام أحادي الاتجاه؛ يمرر التيار عند الانحياز الأمامي ويمنعه عند الانحياز العكسي.'
+          },
+          {
+            q: 'وفقًا لقانون أوم، ما هي المعادلة الصحيحة لحساب الجهد الكهربائي (V)؟',
+            options: ['V = I × R', 'V = I ÷ R', 'V = R ÷ I', 'V = I + R'],
+            answer: 0,
+            exp: 'ينص قانون أوم على أن الجهد (V) يساوي حاصل ضرب شدة التيار (I) في قيمة المقاومة (R).'
+          },
+          {
+            q: 'عند توصيل بطاريتين متماثلتين (3.7V) على التوالي، فإن الجهد الكلي يصبح:',
+            options: ['3.7 فولت مع مضاعفة السعة', '7.4 فولت مع ثبات السعة', '1.85 فولت', '11.1 فولت'],
+            answer: 1,
+            exp: 'التوصيل على التوالي يجمع الجهود مع بقاء السعة (mAh) ثابتة، أما التوازي فيثبت الجهد ويجمع السعة.'
+          },
+          {
+            q: 'عند توصيل مقاومتين متساويتين (100Ω لكل منهما) على التوازي، تكون المقاومة الكلية:',
+            options: ['200 أوم', '100 أوم', '50 أوم', '25 أوم'],
+            answer: 2,
+            exp: 'في التوازي لمقاومتين متساويتين، المقاومة الكلية تساوي قيمة الواحدة مقسومة على 2 أي 50 أوم.'
+          }
+        ]
+      },
+      {
+        id: 'components',
+        icon: '🔌',
+        title: 'العناصر الإلكترونية والتحكم',
+        desc: 'المكثفات، الترانزستورات، الريليهات، المقاومات المتغيرة، ووسائل الحماية.',
+        questions: [
+          {
+            q: 'ما هي الوظيفة الأساسية للمكثف (Capacitor) في دوائر التغذية؟',
+            options: ['تخزين الشحنة وتنعيم الجهد', 'رفع الجهد المستمر', 'قطع الدائرة عند القصر', 'قياس شدة التيار'],
+            answer: 0,
+            exp: 'المكثفات تعمل كخزانات طاقة صغيرة تقوم بتنعيم التموجات (Ripple) وتثبيت الجهد المستمر.'
+          },
+          {
+            q: 'ما هي وظيفة الريليه (Relay) الأساسية في الدوائر العملية؟',
+            options: ['تخزين الطاقة لفترة طويلة', 'التحكم في دائرة قدرة عالية عبر إشارة تحكم صغيرة مع عزل كهربائي', 'تحويل التيار المستمر لمتردد', 'خفض الجهد من 12V إلى 5V'],
+            answer: 1,
+            exp: 'الريليه مفتاح كهرومغناطيسي يوفر عزلًا بين دائرة التحكم الصغيرة ودائرة الحمل الكبيرة.'
+          },
+          {
+            q: 'ما الفرق الجوهري بين ترانزستور MOSFET وترانزستور BJT؟',
+            options: ['MOSFET يُتحكم فيه بالجهد، بينما BJT يُتحكم فيه بالتيار', 'BJT لا يعمل كمفتاح إلكتروني', 'MOSFET يعمل بالتيار المتردد فقط', 'لا يوجد أي فرق بينهما'],
+            answer: 0,
+            exp: 'بوابة الـ MOSFET تتحكم في القناة عبر المجال الكهربائي (الجهد)، مما يجعل استهلاكها لتيار التحكم ضئيلًا جدًا.'
+          },
+          {
+            q: 'لماذا يُوضع دايود (Flyback Diode) بالتوازي العكسي مع ملف الريليه؟',
+            options: ['لزيادة سرعة التشغيل', 'لحماية الترانزستور من نبضة الجهد العكسي عند فصل الملف', 'لتقليل استهلاك الطاقة', 'لتحويل التيار إلى AC'],
+            answer: 1,
+            exp: 'عند فصل التيار عن الملف ينشأ جهد حثي عكسي عالٍ قد يتلف الترانزستور؛ الدايود يفرغ هذه الطاقة بأمان.'
+          },
+          {
+            q: 'ما وظيفة الفيوز (Fuse) أو قاطع الحماية في أي دائرة؟',
+            options: ['تنظيم التردد', 'حماية الدائرة من زيادة التيار أو حدوث قصر (Short Circuit)', 'تضخيم الإشارة', 'تثبيت الفولتية'],
+            answer: 1,
+            exp: 'ينصهر الفيوز أو يفصل القاطع فور تجاوز التيار للحد الآمن لحماية باقي المكونات والأسلاك.'
+          }
+        ]
+      },
+      {
+        id: 'power',
+        icon: '🔋',
+        title: 'دوائر الباور والشحن والبطاريات',
+        desc: 'بطاريات الليثيوم، محولات Buck/Boost، دوائر التوحيد، وحماية القصر.',
+        questions: [
+          {
+            q: 'ما هو جهد الشحن الكامل الآمن لخلية ليثيوم أيون واحدة (مثل 18650)؟',
+            options: ['3.7 فولت', '4.2 فولت', '5.0 فولت', '4.8 فولت'],
+            answer: 1,
+            exp: 'الجهد الاسمي للخلية هو 3.7V، وعند اكتمال شحنها تصل إلى 4.2V بحد أقصى آمن.'
+          },
+          {
+            q: 'ماذا تُسمى دائرة التحويل التي ترفع الجهد المستمر (DC) من مستوى منخفض إلى أعلى؟',
+            options: ['Buck Converter', 'Boost Converter', 'Bridge Rectifier', 'Linear Regulator'],
+            answer: 1,
+            exp: 'محول Boost يرفع الجهد المستمر، بينما محول Buck يخفضه بكفاءة عالية مقارنة بالمنظمات الخطية.'
+          },
+          {
+            q: 'ما هي وظيفة القنطرة التوحيدية (Bridge Rectifier) المكونة من 4 دايودات؟',
+            options: ['تحويل التيار المتردد (AC) إلى مستمر نابض (DC)', 'تحويل DC إلى AC', 'تثبيت الجهد على 12V', 'حماية البطارية من الشحن الزائد'],
+            answer: 0,
+            exp: 'القنطرة التوحيدية تقوم بتقويم موجتي التيار المتردد (Full-Wave Rectification) وتحويلها لاتجاه واحد.'
+          },
+          {
+            q: 'أي ميزة أهم في دوائر إدارة بطاريات الليثيوم (BMS / TP4056)؟',
+            options: ['زيادة حجم البطارية', 'الحماية من الشحن الزائد والتفريغ العميق والقصر', 'تغيير لون المؤشر الضوئي', 'تحويل الجهد إلى تيار متردد'],
+            answer: 1,
+            exp: 'بطاريات الليثيوم حساسة جدًا؛ لذلك تحميها دائرة BMS من تجاوز 4.2V أو الهبوط تحت 2.5V–3.0V أو القصر.'
+          },
+          {
+            q: 'لماذا تُعد منظمات الجهد التبديلية (SMPS / Buck) أفضل من المنظمات الخطية (مثل 7805) عند فرق جهد كبير؟',
+            options: ['لأنها أرخص دائمًا', 'لأن كفاءتها أعلى بكثير وتنتج حرارة أقل', 'لأنها لا تحتاج أي ملفات', 'لأنها تخرج تيارًا مترددًا'],
+            answer: 1,
+            exp: 'المنظم الخطي يبدد فرق الجهد كحرارة، بينما التبديلي يعمل بالتقطيع السريع (PWM) بكفاءة تتجاوز غالبًا 85%.'
+          }
+        ]
+      },
+      {
+        id: 'measurement',
+        icon: '📏',
+        title: 'أجهزة القياس والمعايرة والفحص',
+        desc: 'استخدام الملتيميتر، الأوسيلوسكوب، قياس التيار، وفحص العناصر التالفة.',
+        questions: [
+          {
+            q: 'كيف يُوصل الملتيميتر (الأفوميتر) لقياس شدة التيار الكهربائي (Amperes) في دائرة؟',
+            options: ['على التوازي مع الحمل', 'على التوالي مع الحمل', 'بين طرفي البطارية مباشرة', 'لا فرق بين التوالي والتوازي'],
+            answer: 1,
+            exp: 'لقياس التيار يجب أن يمر التيار عبر الجهاز، لذا يُوصل على التوالي مع الحمل (وتوصيله توازيًا يسبب قصرًا).'
+          },
+          {
+            q: 'كيف يُوصل الملتيميتر لقياس الجهد الكهربائي (Voltage) عبر عنصر؟',
+            options: ['على التوازي مع العنصر', 'على التوالي مع العنصر', 'بعد فصل التغذية تمامًا', 'على وضع الأوم'],
+            answer: 0,
+            exp: 'مقاومة الجهاز الداخلية على وضع الفولت عالية جدًا، لذا يُوصل على التوازي دون قطع مسار الدائرة.'
+          },
+          {
+            q: 'عند فحص دايود سليم بوضع الدايود في الملتيميتر في الاتجاه الأمامي، ما القراءة المتوقعة لدايود السيليكون (مثل 1N4007)؟',
+            options: ['0.00V (قصر)', 'حوالي 0.5V إلى 0.7V', 'حوالي 2.5V إلى 3.3V', 'OL (دائرة مفتوحة)'],
+            answer: 1,
+            exp: 'هبوط الجهد الأمامي لدايود السيليكون يتراوح بين 0.5V و0.7V، وفي الاتجاه العكسي يعطي OL.'
+          },
+          {
+            q: 'أي جهاز يُستخدم لرؤية شكل الموجة الكهربائية وتغيرها مع الزمن؟',
+            options: ['الأوسيلوسكوب (Oscilloscope)', 'جهاز الميجر (Megger)', 'كلامب ميتر فقط', 'مقياس المقاومة'],
+            answer: 0,
+            exp: 'الأوسيلوسكوب يرسم العلاقة بين الجهد والزمن مما يسمح برؤية التردد والتموجات والضوضاء بدقة.'
+          },
+          {
+            q: 'ما الخطوة الإلزامية قبل قياس قيمة مقاومة باستخدام الأومميتر داخل دائرة؟',
+            options: ['رفع الجهد للحد الأقصى', 'فصل الطاقة عن الدائرة تمامًا وتفريغ المكثفات', 'تشغيل الدائرة على حمل كامل', 'وضع الجهاز على وضع التيار'],
+            answer: 1,
+            exp: 'وجود جهد أثناء قياس المقاومة يعطي قراءات خاطئة وقد يتلف دائرة القياس في الملتيميتر.'
+          }
+        ]
+      }
+    ];
+
+    // State
+    let appMode = 'timed'; // 'timed' or 'practice'
+    let soundEnabled = true;
+    let currentBatch = null;
+    let currentIndex = 0;
+    let score = 0;
+    let timerInterval = null;
+    let timeLeft = 25;
+    let totalElapsed = 0;
+    let sessionLog = [];
+    let deferredPrompt = null;
+
+    // Storage helpers
+    const STORAGE_KEY = 'electroquiz_pro_history_v2';
+    function getHistory() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }
+      catch { return []; }
+    }
+    function saveHistory(entry) {
+      const h = getHistory();
+      h.unshift(entry);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(h.slice(0, 40)));
+    }
+    function clearHistory() {
+      if (confirm('هل تريد مسح جميع نتائج السجل المحفوظة؟')) {
+        localStorage.removeItem(STORAGE_KEY);
+        renderHomeStats();
+        renderBatchGrid();
+        showHistory();
+      }
+    }
+
+    // Audio synthesizer (no external mp3 needed!)
+    const audioCtx = (window.AudioContext || window.webkitAudioContext) ? new (window.AudioContext || window.webkitAudioContext)() : null;
+    function playTone(type) {
+      if (!soundEnabled || !audioCtx) return;
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      const now = audioCtx.currentTime;
+      if (type === 'correct') {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(523.25, now);
+        osc.frequency.setValueAtTime(659.25, now + 0.08);
+        gain.gain.setValueAtTime(0.12, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+        osc.start(now); osc.stop(now + 0.25);
+      } else {
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(220, now);
+        osc.frequency.linearRampToValueAtTime(140, now + 0.22);
+        gain.gain.setValueAtTime(0.1, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+        osc.start(now); osc.stop(now + 0.25);
+      }
+    }
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('sound-toggle').textContent = soundEnabled ? '🔊' : '🔇';
+    }
+
+    // Mode toggle
+    function setMode(mode) {
+      appMode = mode;
+      document.getElementById('mode-timed').classList.toggle('active', mode === 'timed');
+      document.getElementById('mode-practice').classList.toggle('active', mode === 'practice');
+    }
+
+    // Screen switching
+    function hideAll() {
+      ['home-screen', 'quiz-screen', 'result-screen', 'history-screen'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+      stopTimer();
+    }
+
+    function goHome() {
+      hideAll();
+      renderHomeStats();
+      renderBatchGrid();
+      document.getElementById('home-screen').classList.remove('hidden');
+    }
+
+    function renderHomeStats() {
+      const h = getHistory();
+      document.getElementById('stat-attempts').textContent = h.length;
+      if (h.length === 0) {
+        document.getElementById('stat-avg').textContent = '0%';
+      } else {
+        const avg = Math.round(h.reduce((acc, item) => acc + item.pct, 0) / h.length);
+        document.getElementById('stat-avg').textContent = avg + '%';
+      }
+      const mastered = new Set(h.filter(i => i.pct >= 80).map(i => i.batchId)).size;
+      document.getElementById('stat-best').textContent = `${mastered}/${BATCHES.length}`;
+    }
+
+    function renderBatchGrid() {
+      const h = getHistory();
+      const grid = document.getElementById('batch-grid');
+      grid.innerHTML = '';
+      BATCHES.forEach(b => {
+        const batchRuns = h.filter(i => i.batchId === b.id);
+        const bestPct = batchRuns.length ? Math.max(...batchRuns.map(i => i.pct)) : null;
+        const card = document.createElement('div');
+        card.className = 'batch-card';
+        card.onclick = () => startQuiz(b.id);
+        card.innerHTML = `
+          <div class="batch-top">
+            <div class="batch-icon">${b.icon}</div>
+            <span class="badge ${bestPct >= 80 ? 'done' : ''}">
+              ${bestPct !== null ? `أفضل نتيجة: ${bestPct}%` : 'جديدة'}
+            </span>
+          </div>
+          <h3>${b.title}</h3>
+          <p>${b.desc}</p>
+          <div class="batch-footer">
+            <span>${b.questions.length} أسئلة احترافية</span>
+            <span>ابدأ الآن ←</span>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function startQuiz(batchId) {
+      currentBatch = BATCHES.find(b => b.id === batchId);
+      currentIndex = 0;
+      score = 0;
+      totalElapsed = 0;
+      sessionLog = [];
+      hideAll();
+      document.getElementById('quiz-screen').classList.remove('hidden');
+      document.getElementById('batch-title-label').textContent = `${currentBatch.icon} ${currentBatch.title}`;
+      showQuestion();
+    }
+
+    function retryBatch() {
+      if (currentBatch) startQuiz(currentBatch.id);
+    }
+
+    function showQuestion() {
+      stopTimer();
+      const q = currentBatch.questions[currentIndex];
+      const total = currentBatch.questions.length;
+      document.getElementById('question-counter').textContent = `سؤال ${currentIndex + 1} من ${total}`;
+      document.getElementById('progress-fill').style.width = `${(currentIndex / total) * 100}%`;
+      document.getElementById('question-text').textContent = q.q;
+      document.getElementById('explanation-box').classList.add('hidden');
+      document.getElementById('next-btn').classList.add('hidden');
+
+      const container = document.getElementById('options-container');
+      container.innerHTML = '';
+      const letters = ['أ', 'ب', 'ج', 'د'];
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.innerHTML = `<span class="option-letter">${letters[idx]}</span><span>${opt}</span>`;
+        btn.onclick = () => selectAnswer(btn, idx, q);
+        container.appendChild(btn);
+      });
+
+      const timerBadge = document.getElementById('timer-badge');
+      if (appMode === 'timed') {
+        timerBadge.classList.remove('hidden', 'urgent');
+        timeLeft = 25;
+        document.getElementById('timer-val').textContent = timeLeft;
+        timerInterval = setInterval(() => {
+          timeLeft--;
+          totalElapsed++;
+          document.getElementById('timer-val').textContent = timeLeft;
+          if (timeLeft <= 7) timerBadge.classList.add('urgent');
+          if (timeLeft <= 0) {
+            stopTimer();
+            handleTimeout(q);
+          }
+        }, 1000);
+      } else {
+        timerBadge.classList.add('hidden');
+      }
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function handleTimeout(q) {
+      playTone('wrong');
+      const buttons = document.querySelectorAll('.option-btn');
+      buttons.forEach((b, i) => {
+        b.disabled = true;
+        if (i === q.answer) b.classList.add('correct');
+      });
+      sessionLog.push({ q: q.q, ok: false, rightAns: q.options[q.answer], userAns: 'انتهى الوقت' });
+      showExplanation(q.exp);
+    }
+
+    function selectAnswer(btn, idx, q) {
+      stopTimer();
+      const buttons = document.querySelectorAll('.option-btn');
+      buttons.forEach((b, i) => {
+        b.disabled = true;
+        if (i === q.answer) b.classList.add('correct');
+      });
+      const ok = idx === q.answer;
+      if (ok) {
+        score++;
+        playTone('correct');
+      } else {
+        btn.classList.add('wrong');
+        playTone('wrong');
+      }
+      sessionLog.push({ q: q.q, ok, rightAns: q.options[q.answer], userAns: q.options[idx] });
+      showExplanation(q.exp);
+    }
+
+    function showExplanation(text) {
+      const box = document.getElementById('explanation-box');
+      box.innerHTML = `<strong>💡 التوضيح العلمي:</strong> ${text}`;
+      box.classList.remove('hidden');
+      document.getElementById('next-btn').classList.remove('hidden');
+    }
+
+    function nextQuestion() {
+      currentIndex++;
+      if (currentIndex < currentBatch.questions.length) {
+        showQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    function showResults() {
+      hideAll();
+      const total = currentBatch.questions.length;
+      const pct = Math.round((score / total) * 100);
+      saveHistory({
+        batchId: currentBatch.id,
+        title: currentBatch.title,
+        score,
+        total,
+        pct,
+        mode: appMode,
+        date: new Date().toLocaleDateString('ar-EG')
+      });
+
+      document.getElementById('result-screen').classList.remove('hidden');
+      document.getElementById('score-ring').style.setProperty('--pct', pct + '%');
+      document.getElementById('result-pct').textContent = pct + '%';
+      document.getElementById('res-correct').textContent = score;
+      document.getElementById('res-wrong').textContent = total - score;
+      document.getElementById('res-time').textContent = appMode === 'timed' ? `${totalElapsed}ث` : 'حر';
+
+      const title = pct >= 90 ? 'أداء استثنائي! 🏆' : pct >= 70 ? 'مستوى رائع وممتاز! 👏' : pct >= 50 ? 'جيد، يمكنك التحسن أكثر 💪' : 'تحتاج لمراجعة هذه الدفعة 📘';
+      document.getElementById('result-title').textContent = title;
+      document.getElementById('result-subtitle').textContent = `${currentBatch.title} — ${score} من ${total}`;
+
+      const review = document.getElementById('review-list');
+      review.innerHTML = '';
+      sessionLog.forEach((item, idx) => {
+        const div = document.createElement('div');
+        div.className = `review-item ${item.ok ? 'ok' : 'bad'}`;
+        div.innerHTML = `
+          <div style="font-weight:700; margin-bottom:4px;">${idx + 1}. ${item.q}</div>
+          <div style="color:${item.ok ? '#6ee7b7' : '#fda4af'};">إجابتك: ${item.userAns}</div>
+          ${!item.ok ? `<div style="color:#6ee7b7;">الإجابة الصحيحة: ${item.rightAns}</div>` : ''}
+        `;
+        review.appendChild(div);
+      });
+    }
+
+    function showHistory() {
+      hideAll();
+      document.getElementById('history-screen').classList.remove('hidden');
+      const list = document.getElementById('history-list');
+      const h = getHistory();
+      list.innerHTML = '';
+      if (h.length === 0) {
+        list.innerHTML = '<p style="text-align:center; color:var(--muted); padding:20px;">لا توجد نتائج محفوظة بعد. ابدأ أول دفعة الآن!</p>';
+        return;
+      }
+      h.forEach(item => {
+        const row = document.createElement('div');
+        row.className = 'history-row';
+        row.innerHTML = `
+          <div>
+            <div style="font-weight:700;">${item.title}</div>
+            <div style="font-size:0.75rem; color:var(--muted);">${item.date} • ${item.mode === 'timed' ? 'بمؤقت' : 'تدريب حر'}</div>
+          </div>
+          <div style="text-align:left; font-weight:800; color:${item.pct >= 80 ? 'var(--success)' : item.pct >= 50 ? 'var(--primary)' : 'var(--danger)'};">
+            ${item.pct}% (${item.score}/${item.total})
+          </div>
+        `;
+        list.appendChild(row);
+      });
+    }
+
+    // PWA Install Prompt
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      document.getElementById('install-banner').classList.remove('hidden');
+    });
+    document.getElementById('install-btn').addEventListener('click', async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      document.getElementById('install-banner').classList.add('hidden');
+    });
+
+    // Service Worker
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    }
+
+    // Init
+    goHome();
+  </script>
+</body>
+</html>

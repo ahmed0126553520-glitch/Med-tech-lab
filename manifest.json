@@ -1,0 +1,20 @@
+{
+  "name": "مختبر الإلكترونيات الاحترافي | ElectroQuiz Pro",
+  "short_name": "ElectroQuiz Pro",
+  "description": "منصة تفاعلية احترافية لاختبار ومراجعة مهارات الإلكترونيات والقياس والدوائر الكهربائية",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#090d16",
+  "theme_color": "#090d16",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
